@@ -13,8 +13,8 @@ public class uLipSync : MonoBehaviour
     public LipSyncUpdateEvent onLipSyncUpdate = new LipSyncUpdateEvent();
     [Range(0f, 1f)] public float outputSoundGain = 1f;
 
-    public uLipSyncAudioSource audioSourceProxy;
-    uLipSyncAudioSource _currentAudioSourceProxy;
+    public IuLipSyncAudioSource audioSourceProxy;
+    IuLipSyncAudioSource _currentAudioSourceProxy;
 
     JobHandle _jobHandle;
     object _lockObject = new object();
@@ -307,15 +307,8 @@ public class uLipSync : MonoBehaviour
     {
         if (audioSourceProxy == _currentAudioSourceProxy) return;
 
-        if (_currentAudioSourceProxy)
-        {
-            _currentAudioSourceProxy.onAudioFilterRead.RemoveListener(OnDataReceived);
-        }
-
-        if (audioSourceProxy)
-        {
-            audioSourceProxy.onAudioFilterRead.AddListener(OnDataReceived);
-        }
+        _currentAudioSourceProxy?.onAudioFilterRead.RemoveListener(OnDataReceived);
+        audioSourceProxy?.onAudioFilterRead.AddListener(OnDataReceived);
 
         _currentAudioSourceProxy = audioSourceProxy;
     }
@@ -348,7 +341,7 @@ public class uLipSync : MonoBehaviour
 
     void OnAudioFilterRead(float[] input, int channels)
     {
-        if (!audioSourceProxy)
+        if (audioSourceProxy == null)
         {
             OnDataReceived(input, channels);
         }

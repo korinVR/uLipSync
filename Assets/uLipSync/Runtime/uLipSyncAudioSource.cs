@@ -4,7 +4,7 @@ namespace uLipSync
 {
 
 [RequireComponent(typeof(AudioSource))]
-public class uLipSyncAudioSource : MonoBehaviour
+public class uLipSyncAudioSource : MonoBehaviour, IuLipSyncAudioSource
 {
     public AudioFilterReadEvent onAudioFilterRead { get; private set; } = new AudioFilterReadEvent();
 

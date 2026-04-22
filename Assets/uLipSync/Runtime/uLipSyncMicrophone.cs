@@ -120,6 +120,7 @@ public class uLipSyncMicrophone : MonoBehaviour
 
     void UpdateLatencyCheck()
     {
+#if !UNITY_WEBGL
         if (!isRecording) return; 
 
         float micTime = Microphone.GetPosition(device.name) / freq;
@@ -146,6 +147,7 @@ public class uLipSyncMicrophone : MonoBehaviour
                 StartRecord(); 
             }
         }
+#endif
     }
 
     public void StartRecord()
@@ -167,6 +169,7 @@ public class uLipSyncMicrophone : MonoBehaviour
 
     void StartRecordInternal()
     {
+#if !UNITY_WEBGL
         if (!source) return;
 
         int freq = maxFreq;
@@ -190,10 +193,12 @@ public class uLipSyncMicrophone : MonoBehaviour
         source.Play();
 
         isRecording = true;
+#endif
     }
 
     void StopRecordInternal()
     {
+#if !UNITY_WEBGL
         if (!source) return;
 
         if (source.isPlaying && isMicClipSet)
@@ -204,6 +209,7 @@ public class uLipSyncMicrophone : MonoBehaviour
         Microphone.End(device.name);
 
         isRecording = false;
+#endif
     }
 
     public void StopRecordAndCreateAudioClip()
